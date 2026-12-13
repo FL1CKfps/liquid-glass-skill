@@ -1,0 +1,520 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Liquid Glass Skill contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en" data-lg-level="3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass · Material study</title>
+<style>/* Liquid Glass Skill • MIT. Component layout, type and radii belong to the host. */
+[data-lg-level] {
+  --lg-spring: cubic-bezier(.2, 1.46, .38, 1);
+  --lg-pane: .61;
+  --lg-clear: .34;
+  --lg-diffuse: 7px;
+  --lg-white: 248 251 255;
+  --lg-edge: rgb(255 255 255 / .8);
+  --lg-light: inset 0 1.5px 1.5px #fffffff2, inset 1.5px 0 2px #ffffff70,
+    inset -1px -1px 1.5px #ffffff97, inset 0 -2px 4px #29457438;
+  --lg-elevation: 0 2px 4px #10285416, 0 12px 30px -10px #0a225a33;
+  --lg-tint: linear-gradient(160deg,#439fffdf,#086ef4ee 60%,#1159d9eb);
+}
+[data-lg-level="1"] { --lg-clear: .66; --lg-pane: .8; --lg-diffuse: 12px }
+[data-lg-level="2"] { --lg-clear: .49; --lg-pane: .71; --lg-diffuse: 9px }
+[data-lg-level="4"] { --lg-clear: .24; --lg-pane: .54; --lg-diffuse: 4px }
+[data-lg-level="0"] { --lg-clear: 1; --lg-pane: 1; --lg-edge: #c0cddd }
+[data-lg] {
+  --lg-strength: var(--lg-clear);
+  --lg-filter: blur(var(--lg-diffuse));
+  --lg-rim: none;
+  --lg-base: linear-gradient(140deg,#ffffff38 0%,#ffffff08 34%,#ffffff00 67%,#d9ecff23);
+  --lg-flare: radial-gradient(ellipse 135px 85px at var(--lg-x,50%) var(--lg-y,0%),rgb(255 255 255 / var(--lg-glow,0)) 0%,transparent 100%);
+  --lg-paint: var(--lg-flare), var(--lg-rim), var(--lg-base);
+  --lg-glow: 0;
+  --lg-x: 50%;
+  --lg-y: 0%;
+  --lg-depth: var(--lg-elevation), var(--lg-light);
+}
+[data-lg="panel"] { --lg-strength: var(--lg-pane); --lg-filter: blur(calc(1.6 * var(--lg-diffuse))) }
+[data-lg="tint"] { --lg-base: var(--lg-tint); --lg-strength: .13; color: white }
+[data-lg="field"] { --lg-strength: var(--lg-pane); --lg-depth: inset 0 2px 4px #1f3b6619,0 1px 1px #fff9 }
+[data-lg="inset"] { --lg-depth: inset 0 1px 1px #fffd, inset 0 -1px 2px #27447038, 0 1px 3px #12274a16 }
+[data-lg]:not([data-lg-back]), [data-lg-back="before"]::before {
+  background-color: rgb(var(--lg-white) / var(--lg-strength));
+  background-image: var(--lg-paint);
+  background-size: 100% 100%;
+  border: 1px solid var(--lg-edge);
+  box-shadow: var(--lg-depth);
+}
+[data-lg-back="before"]::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+}
+[data-lg]:not([data-lg-back],[data-lg="field"],[data-lg="inset"]), [data-lg-back="before"]::before {
+  -webkit-backdrop-filter: var(--lg-filter) saturate(1.35);
+  backdrop-filter: var(--lg-filter) saturate(1.35);
+}
+[data-lg-lit] { --lg-glow: .16 }
+[data-lg-held][data-lg] { --lg-glow: .28 }
+[data-lg="tint"][data-lg-lit] { --lg-glow: .1 }
+[data-lg-level="0"] [data-lg] {
+  --lg-filter: brightness(1); --lg-white: 247 249 253;
+  --lg-glow: 0; --lg-depth: 0 2px 5px #22416812; --lg-paint: none;
+}
+[data-lg-level="0"] [data-lg="tint"] { --lg-strength: 1; --lg-white: 10 94 213 }
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors: active) {
+  [data-lg-level] [data-lg] { --lg-filter: brightness(1); --lg-strength: 1; --lg-paint: none; --lg-depth: none }
+  [data-lg-level] [data-lg="tint"] { --lg-white: 8 81 192 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-lg-level] :where(button,summary,[data-lg-press],a[href]) {
+    transition: scale .48s var(--lg-spring), background-color .22s, box-shadow .24s, color .18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-lg-level] :where(button,summary,[data-lg-press],a[href])[data-lg-held] {
+    scale: .96; transition-duration: .105s; transition-timing-function: ease-out;
+  }
+  [data-lg-level] [data-lg="panel"][data-lg-held] { scale: .985 }
+  [data-lg-enter] { animation: lg-enter .49s var(--lg-spring) }
+  [data-lg-segments] { position: relative; isolation: isolate }
+  [data-lg-segments] button { position: relative }
+  [data-lg-segments] button:is([aria-pressed=true],[aria-selected=true])::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    border-radius: inherit; pointer-events: none;
+    background: var(--lg-selection, #ffffffb8);
+    box-shadow: var(--lg-light), 0 3px 9px #21386626;
+  }
+  [data-lg-segments] button[data-lg-slide]:is([aria-pressed=true],[aria-selected=true])::before {
+    animation: lg-slide .46s var(--lg-spring)
+  }
+}
+@keyframes lg-enter { from { translate: 0 10px; scale: .986 } to { translate: 0 0; scale: 1 } }
+@keyframes lg-slide {
+  from { transform: translateX(var(--lg-from,0)) scaleX(var(--lg-stretch,1)) }
+  to { transform: translateX(0) scaleX(1) }
+}
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.5 system-ui,sans-serif;min-height:100dvh;color:#0e2042;display:grid;place-items:center;background:#bed4f5}
+body::before{content:"";z-index:-1;position:fixed;inset:0;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjExMDAiIHZpZXdCb3g9IjAgMCAxNjAwIDExMDAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ3YXNoIiB4Mj0iMC44IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM5OGM4ZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2U1ZThmZiIvPjxzdG9wIG9mZnNldD0iLjgxIiBzdG9wLWNvbG9yPSIjZmZkM2JlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY4OTVmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0aWRlIiB4MT0iLjI3IiB5MT0iLjQyIiB4Mj0iLjg1IiB5Mj0iLjk0Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2I3ZWFmZiIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjMzM5MWZmIi8+PHN0b3Agb2Zmc2V0PSIuNzIiIHN0b3AtY29sb3I9IiMzMjU1YzQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZjI5NmQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNvcmFsIiB4Mj0iMSIgeTI9Ii40Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmNmEzYSIvPjxzdG9wIG9mZnNldD0iLjYzIiBzdG9wLWNvbG9yPSIjZmZhOTdkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZjZmJkIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHBhdHRlcm4gaWQ9ImxpbmVzIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB3aWR0aD0iMjEiIGhlaWdodD0iMjUiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgzNCkiPgogICAgICA8cGF0aCBkPSJNMSAwdjI1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSIxLjciLz4KICAgIDwvcGF0dGVybj4KICA8L2RlZnM+CiAgPHBhdGggZmlsbD0idXJsKCN3YXNoKSIgZD0iTTAgMGgxNjAwdjExMDBIMHoiLz4KICA8Y2lyY2xlIGN4PSIxMjAwIiBjeT0iMzYwIiByPSIyODUiIGZpbGw9InVybCgjY29yYWwpIi8+CiAgPHBhdGggZmlsbD0idXJsKCN0aWRlKSIgZD0iTTAgMTk2QzUyMCA4NiA1MjEgODI1IDEwOTkgNjI4UzEzMjUgMjI4IDE2MDAgMTc2VjExMDBIMFoiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI2xpbmVzKSIgZD0iTTAgMzkwQzQwNiAtNDAgNzc3IDkzNiAxMTQ2IDYwN1MxMzYyIDI0MCAxNjAwIDI5MFYxMTAwSDBaIi8+CiAgPHBhdGggZmlsbD0idXJsKCNjb3JhbCkiIGQ9Ik0wIDgzMUM0MjEgNDg4IDU4OCAxMjIyIDEyNjcgODE2UTE0NjQgNzEyIDE2MDAgNzM1VjExMDBIMFoiLz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY5IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0wIDgyM0M0MjEgNDgwIDU4OCAxMjE0IDEyNjcgODA4UTE0NjQgNzA0IDE2MDAgNzI3Ii8+Cjwvc3ZnPgo=) center/cover}
+main{width:min(570px,92vw);padding:40px 0;display:grid;gap:20px}
+h1{letter-spacing:-.062em;font-size:clamp(2.45rem,8vw,4.5rem);line-height:1;margin:0}
+p{margin:0}
+section{border-radius:34px;padding:clamp(19px,4vw,34px);display:grid;gap:18px}
+button{font:inherit;font-weight:570;letter-spacing:-.02em;min-height:46px;cursor:pointer;color:inherit;border-radius:40px;padding:0 14px;background:none;border:0}
+:focus-visible{outline:3px solid #00257e;outline-offset:3px}
+strong{font-weight:650;letter-spacing:-.02em}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+output{font-variant-numeric:tabular-nums;font-weight:600}
+nav{position:relative;padding:8px;border-radius:50px}
+nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+nav button{padding:0;font-size:clamp(.75rem,2.8vw,.96rem);min-width:0}
+nav button[aria-pressed=true]{color:#003f9e}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+input[type=checkbox]{accent-color:#086fea;width:20px;height:20px;margin:0}
+label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:550}
+#pulse{--lg-tint:linear-gradient(145deg,#1468ceef,#0045bdfc)}
+#hint{min-height:3em}
+#system{display:none}
+@media(prefers-reduced-motion:reduce){nav button[aria-pressed=true]{background:white}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){#system{display:block}}
+@media(max-width:355px){nav{padding:5px}nav button{font-size:.72rem}}
+</style>
+</head>
+<body>
+<main>
+ <section data-lg="panel" data-lg-enter>
+  <header><strong>Material study</strong><output id="value" aria-live="polite">03 / 04</output></header>
+  <h1>Liquid Glass</h1>
+  <p id="hint">Choose a level below. Watch the lines bend around the rim as the centre stays soft.</p>
+  <div class="row"><label><input type="checkbox" id="hide"> Hide selector</label><button id="pulse" data-lg="tint">Test spring</button></div>
+  <p id="system">System accessibility settings keep the surfaces solid.</p>
+ </section>
+ <nav data-lg="bar" data-lg-back="before" aria-label="Glass intensity">
+  <div data-lg-segments>
+   <button aria-pressed="false">Solid</button>
+   <button aria-pressed="false">Frost</button>
+   <button aria-pressed="false">Soft</button>
+   <button aria-pressed="true">Regular</button>
+   <button aria-pressed="false">Prism</button>
+  </div>
+ </nav>
+</main>
+<script type="module">
+ // Liquid Glass Skill • MIT. No dependencies, no requests except an optional local wallpaper.
+const NS = 'http://www.w3.org/2000/svg'
+let sequence = 0
+export const profiles = Object.freeze([
+  { name: 'Solid', depth: 0, blur: 0 },
+  { name: 'Frost', depth: 0, blur: 12 },
+  { name: 'Soft', depth: .55, blur: 9 },
+  { name: 'Regular', depth: 1, blur: 6 },
+  { name: 'Prism', depth: 1.4, blur: 4 }
+])
+
+export function levelOf(value) {
+  return (typeof value === "string" || typeof value === "number") && /^[0-4]$/.test(String(value)) ? Number(value) : 3
+}
+
+// A rounded rectangle with a convex shoulder. The map's third channel also
+// carries the weight of the sharp edge, independent of diffusion at the centre.
+export function opticalField(width, height, radius, resolution = 1) {
+  const w = Math.max(1, Math.round(width * resolution))
+  const h = Math.max(1, Math.round(height * resolution))
+  const pixels = new Uint8ClampedArray(w * h * 4)
+  const r = Math.min(radius, width / 2, height / 2)
+  const band = Math.min(20, r * .88, height * .26, width * .26)
+  for (let y = 0; y < h; y++) {
+    const v = (y + .5) * height / h - height / 2
+    const b = Math.abs(v) - height / 2 + r
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4
+      const u = (x + .5) * width / w - width / 2
+      const a = Math.abs(u) - width / 2 + r
+      const dx = Math.max(a, 0), dy = Math.max(b, 0)
+      const length = Math.sqrt(dx * dx + dy * dy)
+      const inset = r - Math.min(0, Math.max(a, b)) - length
+      pixels[i] = pixels[i + 1] = 128
+      pixels[i + 3] = 255
+      if (inset >= band || inset < -1 || band <= 0) continue
+      const t = Math.max(0, inset / band)
+      const normalX = Math.sign(u) * (length ? dx / length : +(a >= b))
+      const normalY = Math.sign(v) * (length ? dy / length : +(b > a))
+      // Snell's law for a circular cross section, air to glass (n = 1.48).
+      const incidence = Math.asin(1 - t)
+      const travel = Math.tan(incidence - Math.asin((1 - t) / 1.48))
+      const strength = Math.min(120, 139 * travel * (1 - t))
+      pixels[i] -= normalX * strength
+      pixels[i + 1] -= normalY * strength
+      pixels[i + 2] = 255 * (1 - t * t * (3 - 2 * t))
+    }
+  }
+  return { w, h, pixels, band }
+}
+
+function svg(tag, attributes) {
+  const el = document.createElementNS(NS, tag)
+  for (const [name, value] of Object.entries(attributes)) el.setAttribute(name, String(value))
+  return el
+}
+
+function filterFor(data, width, height, depth, blur) {
+  const id = 'lg-optic-' + (++sequence)
+  const filter = svg('filter', { id, x: 0, y: 0, width: '100%', height: '100%', 'color-interpolation-filters': 'sRGB' })
+  filter.append(
+    svg('feImage', { href: data, x: 0, y: 0, width, height, preserveAspectRatio: 'none', result: 'geometry' }),
+    svg('feDisplacementMap', { in: 'SourceGraphic', in2: 'geometry', scale: depth, xChannelSelector: 'R', yChannelSelector: 'G', result: 'bent' }),
+    svg('feColorMatrix', { in: 'geometry', type: 'matrix', values: '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0', result: 'edge' }),
+    svg('feComposite', { in: 'bent', in2: 'edge', operator: 'in', result: 'rim' }),
+    svg('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: blur, edgeMode: 'duplicate', result: 'soft' }),
+    svg('feComposite', { in: 'rim', in2: 'soft', operator: 'over' })
+  )
+  return filter
+}
+
+function encode(field) {
+  const canvas = document.createElement('canvas')
+  canvas.width = field.w
+  canvas.height = field.h
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return ''
+  const image = ctx.createImageData(field.w, field.h)
+  image.data.set(field.pixels)
+  ctx.putImageData(image, 0, 0)
+  return canvas.toDataURL()
+}
+
+// Safari and Firefox can't reliably displace a live backdrop. With an explicit
+// fixed wallpaper we can still refract the actual picture at each visible rim.
+// We never read, copy or rasterize the page's DOM, text, or form values.
+function sampleRim(field, rect, wallpaper, placement, depth) {
+  const { w, h, pixels } = field
+  const data = new Uint8ClampedArray(pixels.length)
+  const { width, height, source } = wallpaper
+  const zoom = Math.max(innerWidth / width, innerHeight / height)
+  const [x, y] = placement
+  const x0 = rect.left + (width * zoom - innerWidth) * x
+  const y0 = rect.top + (height * zoom - innerHeight) * y
+  for (let j = 0; j < h; j++) {
+    for (let i = 0; i < w; i++) {
+      const k = 4 * (j * w + i)
+      if (!pixels[k + 2]) continue
+      const srcX = Math.floor((x0 + (i + .5) * rect.width / w + (pixels[k] - 128) * depth / 255) / zoom)
+      const srcY = Math.floor((y0 + (j + .5) * rect.height / h + (pixels[k + 1] - 128) * depth / 255) / zoom)
+      if (srcX < 0 || srcX >= width || srcY < 0 || srcY >= height) continue
+      const offset = (srcY * width + srcX) * 4
+      data[k] = source[offset]
+      data[k + 1] = source[offset + 1]
+      data[k + 2] = source[offset + 2]
+      data[k + 3] = pixels[k + 2] * .7
+    }
+  }
+  return encode({ w, h, pixels: data })
+}
+
+async function loadWallpaper(path) {
+  const url = new URL(path, document.baseURI)
+  if (url.origin !== location.origin) return
+  const image = new Image()
+  image.src = url.href
+  await image.decode()
+  const scale = Math.min(1, 1920 / Math.max(image.width, image.height))
+  const canvas = document.createElement('canvas')
+  const width = canvas.width = Math.max(1, Math.round(image.width * scale))
+  const height = canvas.height = Math.max(1, Math.round(image.height * scale))
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  ctx.drawImage(image, 0, 0, width, height)
+  return { width, height, source: ctx.getImageData(0, 0, width, height).data }
+}
+
+function observeOptics(root, options) {
+  if (!window.ResizeObserver || !window.IntersectionObserver) return () => {}
+  const system = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)')
+  const live = window.CSS?.supports('backdrop-filter', 'url(#lg-check)') &&
+    /(?:Chromium|Chrome|Edg|SamsungBrowser)\//.test(navigator.userAgent)
+  const defs = svg('svg', { 'aria-hidden': 'true', width: 0, height: 0, focusable: 'false' })
+  defs.style.cssText = 'position:absolute;pointer-events:none;overflow:hidden'
+  if (live) document.body.append(defs)
+  const observing = new Set(), inView = new Map(), active = new Map(), cache = new Map()
+  const limit = (navigator.hardwareConcurrency || 4) <= 4 ? 5 : 10
+  let wallpaper, raf, timer, disposed = false
+  const schedule = () => {
+    if (!raf && !disposed) raf = requestAnimationFrame(update)
+  }
+  const resize = new ResizeObserver(schedule)
+  const view = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting && observing.has(e.target)) inView.set(e.target, e.intersectionRatio)
+      else inView.delete(e.target)
+    }
+    schedule()
+  }, { threshold: [0, .1, .5, 1] })
+  function drop(el) {
+    active.get(el)?.filter?.remove()
+    active.delete(el)
+    el.style.removeProperty('--lg-filter')
+    el.style.removeProperty('--lg-rim')
+    delete el.dataset.lgOptic
+  }
+  function paint(el, level) {
+    const type = el.dataset.lg
+    const w = el.offsetWidth, h = el.offsetHeight
+    const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 16
+    const shape = [w, h, radius].join('-')
+    const rect = live ? null : el.getBoundingClientRect()
+    const key = [shape, level, type, Math.round(rect?.left || 0), Math.round(rect?.top || 0), rect && innerWidth, rect && innerHeight].join(':')
+    if (key === active.get(el)?.key) return
+    const density = Math.min(1, Math.sqrt(155000 / (w * h)))
+    const old = cache.get(shape)
+    const field = !live || !old ? opticalField(w, h, radius, density) : null
+    const band = old?.band ?? field.band
+    const depth = Math.min(band * 2.7, 54) * profiles[level].depth
+    const blur = profiles[level].blur * (type === 'panel' ? 1.65 : type === 'bar' ? 1 : .75)
+    drop(el)
+    if (live) {
+      const data = old?.data || encode(field)
+      if (!data) return
+      if (cache.size >= 24) cache.delete(cache.keys().next().value)
+      cache.set(shape, { data, band })
+      const filter = filterFor(data, w, h, depth, blur)
+      defs.append(filter)
+      el.style.setProperty('--lg-filter', 'url(#' + filter.id + ')')
+      el.dataset.lgOptic = 'live'
+      active.set(el, { key, filter })
+    } else if (wallpaper) {
+      const data = sampleRim(field, rect, wallpaper, options.placement?.() ?? [.5, .5], depth)
+      if (!data) return
+      el.style.setProperty('--lg-rim', 'url("' + data + '")')
+      el.dataset.lgOptic = 'wallpaper'
+      active.set(el, { key })
+    }
+  }
+  function update() {
+    raf = 0
+    const level = system.matches ? 0 : levelOf(root.dataset.lgLevel)
+    const score = ([el, ratio]) => (el.dataset.lg === 'bar' ? 100 : el.matches('dialog') ? 50 : el.contains(document.activeElement) ? 20 : 0) + ratio
+    const visible = level < 2 || (!live && !wallpaper) ? [] : [...inView]
+      .filter(([el]) => el.isConnected && el.offsetWidth >= 32 && el.offsetHeight >= 30 && el.offsetHeight <= 1500 && el.offsetWidth * el.offsetHeight <= 1500000)
+      .sort((a, b) => score(b) - score(a)).slice(0, limit)
+    const selected = new Set(visible.map(([el]) => el))
+    for (const el of active.keys()) if (!selected.has(el)) drop(el)
+    for (const el of selected) {
+      try { paint(el, level) } catch { drop(el) }
+    }
+  }
+  const surfaces = '[data-lg="bar"],[data-lg="panel"],[data-lg="control"],[data-lg="tint"]'
+  function scan() {
+    const next = new Set([...root.querySelectorAll(surfaces)].filter(el => !el.parentElement?.closest(surfaces)))
+    for (const el of observing) if (!next.has(el)) {
+      resize.unobserve(el); view.unobserve(el); inView.delete(el); observing.delete(el)
+      if (active.has(el)) drop(el)
+    }
+    for (const el of next) if (!observing.has(el)) {
+      observing.add(el); resize.observe(el); view.observe(el)
+    }
+    schedule()
+  }
+  const changes = new MutationObserver(scan)
+  changes.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-lg', 'data-lg-level'] })
+  const settled = () => { clearTimeout(timer); timer = setTimeout(schedule, 110) }
+  if (!live && options.wallpaper) {
+    loadWallpaper(options.wallpaper).then(value => { if (!disposed) { wallpaper = value; schedule() } }).catch(() => {})
+    window.addEventListener('scroll', settled, { passive: true, capture: true })
+    window.addEventListener('resize', settled)
+  }
+  system.addEventListener('change', schedule)
+  root.addEventListener('focusin', schedule)
+  scan()
+  return () => {
+    disposed = true
+    changes.disconnect(); resize.disconnect(); view.disconnect()
+    cancelAnimationFrame(raf); clearTimeout(timer)
+    for (const el of active.keys()) drop(el)
+    defs.remove()
+    root.removeEventListener('focusin', schedule)
+    system.removeEventListener('change', schedule)
+    window.removeEventListener('scroll', settled, true)
+    window.removeEventListener('resize', settled)
+  }
+}
+
+// Sample the underdamped unit step. The final frame is exact so transforms
+// release cleanly and don't leave permanent stacking contexts.
+export function spring(count = 36, damping = .63, frequency = 11) {
+  const f = Math.sqrt(1 - damping * damping)
+  return Array.from({length: count + 1}, (_, i) => {
+    if (i === count) return 1
+    const t = i * frequency / count
+    return 1 - Math.exp(-damping * t) * (Math.cos(f * t) + damping / f * Math.sin(f * t))
+  })
+}
+
+export function mountGlass(root = document.documentElement, options = {}) {
+  const hadLevel = root.getAttribute('data-lg-level')
+  const previousSpring = root.style.getPropertyValue('--lg-spring')
+  const setLevel = (level) => { root.dataset.lgLevel = levelOf(level).toString() }
+  setLevel(options.level ?? hadLevel ?? 3)
+  const curve = 'linear(' + spring().map(n => n.toFixed(4)).join(',') + ')'
+  if (window.CSS?.supports('animation-timing-function', curve)) root.style.setProperty('--lg-spring', curve)
+  const cleanup = observeOptics(root, options)
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const listeners = new AbortController()
+  const {signal} = listeners
+  const interactive = 'button:enabled,summary,[data-lg-press],a[href]'
+  let last, frame = 0, lit, held, key
+  function light() {
+    frame = 0
+    const el = last.target.closest?.('[data-lg]')
+    if (lit && lit !== el) delete lit.dataset.lgLit
+    lit = el
+    if (!el || !el.isConnected || reduced.matches) return
+    const rect = el.getBoundingClientRect()
+    el.style.setProperty('--lg-x', Math.round(last.clientX - rect.left) + 'px')
+    el.style.setProperty('--lg-y', Math.round(last.clientY - rect.top) + 'px')
+    el.dataset.lgLit = ''
+  }
+  function point(event) {
+    if (reduced.matches || !event.isPrimary) return
+    last = event
+    if (!frame) frame = requestAnimationFrame(light)
+  }
+  function release() {
+    if (held) delete held.dataset.lgHeld
+    if (lit) delete lit.dataset.lgLit
+    cancelAnimationFrame(frame)
+    held = lit = key = null
+    frame = 0
+  }
+  function hold(el) {
+    if (held) delete held.dataset.lgHeld
+    held = el
+    if (el) el.dataset.lgHeld = ''
+  }
+  root.addEventListener('pointermove', point, {passive:true, signal})
+  root.addEventListener('pointerdown', e => {
+    if (e.isPrimary && e.button === 0) { hold(e.target.closest(interactive)); point(e) }
+  }, {passive:true, signal})
+  root.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+      key = e.key
+      hold(e.target.closest(interactive))
+    }
+  }, {signal})
+  window.addEventListener('keyup', e => { if (key === e.key) release() }, {signal})
+  for (const type of ['pointerup','pointercancel','blur']) window.addEventListener(type, release, {signal})
+  root.addEventListener('pointerleave', release, {signal})
+  reduced.addEventListener('change', release, {signal})
+  // Keep the moving surface behind the text. Native buttons retain focus.
+  root.addEventListener('click', e => {
+    const button = e.target.closest('button')
+    const strip = button?.closest('[data-lg-segments]')
+    if (!strip || reduced.matches) return
+    const old = strip.querySelector('button[aria-pressed=true],button[aria-selected=true]')
+    if (!old || button === old || button.disabled) return
+    const from = old.getBoundingClientRect(), to = button.getBoundingClientRect()
+    if (!to.width || Math.abs(to.y - from.y) > 10) return
+    button.style.setProperty('--lg-from', (from.x + from.width/2 - to.x - to.width/2) + 'px')
+    button.style.setProperty('--lg-stretch', String(from.width / to.width))
+    button.dataset.lgSlide = ''
+  }, {capture:true,signal})
+  root.addEventListener('animationend', e => {
+    if (e.animationName === 'lg-slide') delete e.target.dataset.lgSlide
+  }, {signal})
+  return {
+    setLevel,
+    destroy() {
+      release(); listeners.abort(); cleanup()
+      root.querySelectorAll('[data-lg-slide]').forEach(el => delete el.dataset.lgSlide)
+      if (hadLevel === null) delete root.dataset.lgLevel
+      else root.setAttribute('data-lg-level', hadLevel)
+      root.style.setProperty('--lg-spring', previousSpring)
+    }
+  }
+}
+
+ const glass=mountGlass(document.documentElement,{wallpaper:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjExMDAiIHZpZXdCb3g9IjAgMCAxNjAwIDExMDAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ3YXNoIiB4Mj0iMC44IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM5OGM4ZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2U1ZThmZiIvPjxzdG9wIG9mZnNldD0iLjgxIiBzdG9wLWNvbG9yPSIjZmZkM2JlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY4OTVmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0aWRlIiB4MT0iLjI3IiB5MT0iLjQyIiB4Mj0iLjg1IiB5Mj0iLjk0Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2I3ZWFmZiIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjMzM5MWZmIi8+PHN0b3Agb2Zmc2V0PSIuNzIiIHN0b3AtY29sb3I9IiMzMjU1YzQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZjI5NmQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNvcmFsIiB4Mj0iMSIgeTI9Ii40Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmNmEzYSIvPjxzdG9wIG9mZnNldD0iLjYzIiBzdG9wLWNvbG9yPSIjZmZhOTdkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZjZmJkIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHBhdHRlcm4gaWQ9ImxpbmVzIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB3aWR0aD0iMjEiIGhlaWdodD0iMjUiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgzNCkiPgogICAgICA8cGF0aCBkPSJNMSAwdjI1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSIxLjciLz4KICAgIDwvcGF0dGVybj4KICA8L2RlZnM+CiAgPHBhdGggZmlsbD0idXJsKCN3YXNoKSIgZD0iTTAgMGgxNjAwdjExMDBIMHoiLz4KICA8Y2lyY2xlIGN4PSIxMjAwIiBjeT0iMzYwIiByPSIyODUiIGZpbGw9InVybCgjY29yYWwpIi8+CiAgPHBhdGggZmlsbD0idXJsKCN0aWRlKSIgZD0iTTAgMTk2QzUyMCA4NiA1MjEgODI1IDEwOTkgNjI4UzEzMjUgMjI4IDE2MDAgMTc2VjExMDBIMFoiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI2xpbmVzKSIgZD0iTTAgMzkwQzQwNiAtNDAgNzc3IDkzNiAxMTQ2IDYwN1MxMzYyIDI0MCAxNjAwIDI5MFYxMTAwSDBaIi8+CiAgPHBhdGggZmlsbD0idXJsKCNjb3JhbCkiIGQ9Ik0wIDgzMUM0MjEgNDg4IDU4OCAxMjIyIDEyNjcgODE2UTE0NjQgNzEyIDE2MDAgNzM1VjExMDBIMFoiLz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY5IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0wIDgyM0M0MjEgNDgwIDU4OCAxMjE0IDEyNjcgODA4UTE0NjQgNzA0IDE2MDAgNzI3Ii8+Cjwvc3ZnPgo='})
+ const levels=[...document.querySelectorAll('nav button')]
+ const value=document.querySelector('#value')
+ const hide=document.querySelector('#hide')
+ const hint=document.querySelector('#hint')
+ const messages=[
+  'Opaque surfaces keep the content isolated. The edges remain still.',
+  'The picture diffuses through the material. The lines do not bend.',
+  'A shallow lens catches the perimeter while the centre stays quiet.',
+  'Choose a level below. Watch the lines bend around the rim as the centre stays soft.',
+  'The strongest lens reveals the image beneath the glass. Check label contrast.'
+ ]
+ levels.forEach((button,i)=>button.addEventListener('click',()=>{
+   glass.setLevel(i)
+   value.textContent='0'+i+' / 04 · '+profiles[i].name
+   hint.textContent=messages[i]
+   levels.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ }))
+ hide.addEventListener('change',()=>document.querySelector('nav div').toggleAttribute('data-lg-segments',!hide.checked))
+ let count=0
+ document.querySelector('#pulse').addEventListener('click',e=>{e.currentTarget.textContent='Press again · '+(++count)})
+</script>
+</body>
+</html>

@@ -1,24 +1,26 @@
 # Optical and motion specification
 
+Apple describes Regular and Clear variants of Liquid Glass. Regular softens its backdrop. Clear lets more of the scene show through, particularly over media. This web implementation takes Clear as its reference. It deliberately omits coloured fills, dimming and diffusion at all transparent levels. For busy areas change the placement, use contrasting foregrounds and local text shadows, or offer Solid.
+
 ## Scale
 
-| Level | Name | Use | Rim depth multiplier | Base diffusion |
-|---|---|---|---:|---:|
-| 0 | Solid | Maximum clarity | 0 | 0 px |
-| 1 | Frost | Softer opaque-looking chrome | 0 | 12 px |
-| 2 | Soft | Busy backgrounds | 0.55 | 9 px |
-| 3 | Regular | General navigation | 1 | 6 px |
-| 4 | Prism | High-contrast imagery and demonstration | 1.4 | 4 px |
+| Level | Name | Suggested use | Displacement multiplier |
+|---|---|---|---:|
+| 0 | Solid | Accessible opaque surfaces | 0 |
+| 1 | Trace | Minimal edge treatment | 0.28 |
+| 2 | Soft | Dense interfaces | 0.55 |
+| 3 | Clear | Floating navigation and tools | 1 |
+| 4 | Prism | Strong displacement over imagery | 1.4 |
 
-The values describe this implementation. They are not Apple API values. Level 4 is stronger optically and can reduce legibility. Apply the user's clarity setting and the OS accessibility override before any creative decision.
+This scale belongs to the library. Native APIs control their own optical properties. Check legibility at the highest level and preserve system settings.
 
 ## Light
 
-A bar is a separate optical object from its slider. Test both. The web implementation stores a signed displacement vector in red and green and an edge weight in blue. The vector follows the rounded rectangle normal, bends inward at the perimeter and falls to zero before reaching labels. The distance across the rim is bounded by the corner radius, component dimensions and 20 CSS pixels.
+Keep the bar and its selector in separate layers. The bar bends what is behind it. The selector sits above the real icons, text and any other visible pixels. An opaque ancestor, an intervening backdrop filter or a mask can prevent sampling. Check the stacking order while resting, pressed and moving. Hide the lens to inspect the bar independently.
 
-The renderer uses the edge weight to composite a sharp displaced perimeter over a diffused centre. Heavy blur after displacement smears the rim. A dense white fill on top can bury it. Never filter foreground type. When the OS cannot sample live content, use a softly tinted fallback with directional highlights. A known local background image can provide the rim in that case.
+The red and green channels encode signed displacement along a rounded rectangle normal. A precomputed refraction curve uses a glass index of 1.48. The shoulder is bounded by the corner radius, component dimensions and 20 CSS pixels. A moving selector adds gentle magnification across the centre. For panels, leave the interior neutral. Blue stores an edge weight for the local picture fallback.
 
-Apple recommends reserving Liquid Glass for navigation and floating controls. A wider visual treatment is possible by giving content panels a quieter tint, then using only highlights and contact shadows inside. Each additional live layer adds GPU work.
+Use a bright upper highlight, a narrow lower reflection and a contact shadow. Preserve colour in the scene, illustrations, status marks and action icons. Apple prioritizes navigation and floating controls. Extend the treatment sparingly to large surfaces. Nested controls can share the parent lighting.
 
 ## Motion
 
@@ -27,6 +29,9 @@ For a press, compress a small control toward 96% in roughly 105 ms. Use less com
 For dragging, update the target without resetting velocity. A starting point for unit mass is stiffness 1650 and damping 73 during tracking, then 760 and 34 on release. If numerically integrating, bound elapsed time and subdivide into steps at most 1/240 second. Snap on reduced motion, cancellation or a discontinuous resize. Keep keyboard, focus and pointer capture behaviour independent of the animation.
 
 ## Sources
+
+- [SwiftUI Clear glass](https://developer.apple.com/documentation/swiftui/glass/clear)
+- [Grouping views with GlassEffectContainer](https://developer.apple.com/documentation/swiftui/glasseffectcontainer)
 
 - [Apple Human Interface Guidelines, Materials](https://developer.apple.com/design/human-interface-guidelines/materials)
 - [Meet Liquid Glass, WWDC25](https://developer.apple.com/videos/play/wwdc2025/219/)

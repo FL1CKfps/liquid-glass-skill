@@ -1,9 +1,9 @@
 ---
 name: liquid-glass
-description: Design, implement, review and tune Liquid Glass interfaces with refractive edges, spring gestures, accessible transparency and responsive controls. Use for glass navigation, tab bars, floating toolbars, translucent panels, glass intensity settings, or Apple-inspired UI motion in web and native apps.
+description: Design, implement, review and tune Liquid Glass interfaces with untinted clear glass, refractive edges, magnifying selectors, spring gestures, accessible transparency and responsive controls. Use for glass navigation, tab bars, floating toolbars, translucent panels, glass intensity settings, or Apple-inspired UI motion in web and native apps.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Liquid Glass
@@ -25,10 +25,10 @@ Start with the task people are trying to finish. Preserve existing workflows, pl
 ## 3. Build in this order
 
 1. Make the controls usable on opaque surfaces with keyboard focus, descriptive labels and legible text. Keep tap targets near 44 CSS pixels on touch devices.
-2. Connect the actual navigation background and its active selector separately. Keep the moving selector behind readable labels at rest. Give it a raised state while held. Test the bar with the selector hidden.
-3. Choose a level from 0 Solid, 1 Frost, 2 Soft, 3 Regular or 4 Prism. Start at 3 unless the existing preference or user specifies otherwise. Offer the scale if requested. Let system accessibility preferences take priority.
-4. Refract only the rim. Leave the interior geometry and foreground text unchanged. Use a brighter upper edge, a subdued inner lower edge and a short contact shadow. Keep a reliable fallback for unsupported renderers.
-5. Add pressure feedback, retargetable spring motion and a touch highlight. Keep actions immediate. Never make someone wait for animation before using the next control.
+2. Connect the actual navigation background and its active selector separately. Place a transparent, pointer-free lens above the real labels and icons. Give it a shallow magnifying centre and a stronger curved rim. Keep the bar filter on a separate background layer. Test the bar with the selector hidden.
+3. Choose a level from 0 Solid, 1 Trace, 2 Soft, 3 Clear or 4 Prism. Start at 3 unless the existing preference or user specifies otherwise. Offer the scale if requested. Let system accessibility preferences take priority.
+4. Keep panels clear through the centre. Remove tint, blur, saturation boosts and coloured gradients from the glass. Refract the perimeter. In moving selectors, bend the actual underlying pixels, including the controls. Use a brighter upper edge, a subdued inner lower edge and a short contact shadow. Keep a reliable fallback for unsupported renderers.
+5. Add pressure feedback, retargetable spring motion and a highlight on the pressed edge. Keep actions immediate. Never make someone wait for animation before using the next control.
 6. Reuse the shared treatment on sheets, toolbars, fields, segmented controls, dialogs and the actions that need it. Preserve warnings, disabled states and status colours.
 
 ## 4. Verify and report

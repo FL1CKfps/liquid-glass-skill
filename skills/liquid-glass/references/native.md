@@ -1,10 +1,10 @@
 # Other platforms
 
-Use each platform's native component semantics, adaptive tint, focus and safe-area handling. The web runtime in this skill is optional.
+Use each platform's native component semantics, focus and safe-area handling. The web runtime in this skill is optional.
 
 ## SwiftUI
 
-On iOS 26 and later, adopt system navigation, toolbars and tab bars first. For a custom control, use a native glass button style when available and keep a native fallback on older deployment targets.
+On iOS 26 and later, adopt system navigation, toolbars and tab bars first. For a custom control, apply the clear glass effect to a plain button and keep a native fallback on older deployment targets.
 
 ```swift
 import SwiftUI
@@ -14,7 +14,9 @@ struct AddControl: View {
     var body: some View {
         if #available(iOS 26.0, *) {
             Button("Add", systemImage: "plus", action: add)
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.plain)
+                .padding()
+                .glassEffect(.clear.interactive(), in: .capsule)
         } else {
             Button("Add", systemImage: "plus", action: add)
                 .buttonStyle(.borderedProminent)
@@ -29,4 +31,4 @@ Read [Applying Liquid Glass to custom views](https://developer.apple.com/documen
 
 ## Jetpack Compose, Flutter and React Native
 
-Use supported native blur and animation primitives or a tested shader on a bounded layer. Blur is not optical displacement. If access to the backdrop is unavailable, choose an explicit fallback. Use a spring spec with reduced-motion support. Test on hardware, including input latency and an older device. Avoid repeatedly copying or re-rendering the entire scene. Keep touch targets and text out of shader passes.
+Use a tested displacement shader on a bounded layer and the native animation primitives. Keep the interior unblurred. If access to the backdrop is unavailable, choose an explicit fallback. Use a spring spec with reduced-motion support. Test on hardware, including input latency and an older device. Avoid repeatedly copying or re-rendering the entire scene. Keep touch targets independent from the shader. Refract underlying labels only for a moving selector.

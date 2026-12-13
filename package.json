@@ -1,7 +1,7 @@
 {
   "name": "liquid-glass-skill",
   "description": "An Agent Skill and dependency-free web implementation for refractive surfaces and spring interactions.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "private": true,
   "type": "module",

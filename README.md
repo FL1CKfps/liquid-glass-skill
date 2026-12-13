@@ -17,6 +17,8 @@ npm run demo
 
 Open [the local demo](http://127.0.0.1:4030). Switch between levels and hide the selector to inspect the navigation bar itself. To make a single offline HTML file, run `npm run bundle` and open `dist/liquid-glass.html`.
 
+[Download the standalone skill or offline demo](https://github.com/FL1CKfps/liquid-glass-skill/releases/latest).
+
 ## Install the skill
 
 If you use the Skills CLI, run this from your project.
@@ -61,18 +63,20 @@ Copy [assets](skills/liquid-glass/assets) into your app's public folder as `glas
 | Level | Effect |
 |---|---|
 | 0 · Solid | Opaque, with no optical displacement |
-| 1 · Frost | Diffuse translucent material |
-| 2 · Soft | Small displacement with more diffusion |
-| 3 · Regular | Defined rim, soft centre and pressure highlights |
-| 4 · Prism | More pronounced bending and clearer glass |
+| 1 · Trace | A slight bend at the perimeter |
+| 2 · Soft | Shallow refraction |
+| 3 · Clear | Defined rim and an unfiltered centre |
+| 4 · Prism | The strongest edge displacement |
 
-The glass works best over an image or pattern. Test over light and dark areas. The library supplies light materials. The application controls typography, contrast, semantic roles and layout.
+Levels 1 through 4 have fully transparent centres, no colour wash and no blur. Choose a more readable foreground over busy scenery. System requests for higher contrast or reduced transparency take priority.
 
 ## How it works
 
-A rounded lens model generates a displacement map. One channel pair describes the bend and a third describes the sharp edge. The renderer mixes that rim with a softer centre while keeping labels outside the filter. A damped spring handles press recovery and horizontal selection changes. The runtime limits live filters to visible surfaces and skips nested ones.
+The panel renderer uses a rounded displacement map, two SVG filter stages and neutral edge shadows. It calculates one quadrant of the rim, mirrors it and caches repeated shapes. The renderer limits filters to visible surfaces and skips nested panels. A damped spring handles presses and selection changes.
 
-Live SVG backdrop displacement targets compatible Chromium browsers. Safari, Firefox and other engines get CSS materials and an optional refracted rim sampled from a known local wallpaper. That fallback cannot refract arbitrary scrolling content. The native guide covers platform conventions separately. This independent implementation does not include Apple's framework code and has no affiliation with Apple.
+Use [mountLens](skills/liquid-glass/references/web.md#moving-selectors) for an independent slider above real buttons. It adds gentle magnification through the centre and stronger bending around the rim. The bar always has its own material. The lens is transparent to clicks and does not require duplicate labels.
+
+Compatible Chromium browsers can displace the whole composited backdrop, including labels, icons and page content. Other engines can use an SVG filter on the button row and an optional refracted rim sampled from a known local image. Arbitrary scrolling content behind the bar requires live backdrop support. Native integration is covered separately. This is an independent implementation with no affiliation with Apple.
 
 ## Guides and checks
 

@@ -1,0 +1,86 @@
+/* Liquid Glass Skill • MIT. Component layout, type and radii belong to the host. */
+[data-lg-level] {
+  --lg-spring: cubic-bezier(.2, 1.46, .38, 1);
+  --lg-pane: .61;
+  --lg-clear: .34;
+  --lg-diffuse: 7px;
+  --lg-white: 248 251 255;
+  --lg-edge: rgb(255 255 255 / .8);
+  --lg-light: inset 0 1.5px 1.5px #fffffff2, inset 1.5px 0 2px #ffffff70,
+    inset -1px -1px 1.5px #ffffff97, inset 0 -2px 4px #29457438;
+  --lg-elevation: 0 2px 4px #10285416, 0 12px 30px -10px #0a225a33;
+  --lg-tint: linear-gradient(160deg,#439fffdf,#086ef4ee 60%,#1159d9eb);
+}
+[data-lg-level="1"] { --lg-clear: .66; --lg-pane: .8; --lg-diffuse: 12px }
+[data-lg-level="2"] { --lg-clear: .49; --lg-pane: .71; --lg-diffuse: 9px }
+[data-lg-level="4"] { --lg-clear: .24; --lg-pane: .54; --lg-diffuse: 4px }
+[data-lg-level="0"] { --lg-clear: 1; --lg-pane: 1; --lg-edge: #c0cddd }
+[data-lg] {
+  --lg-strength: var(--lg-clear);
+  --lg-filter: blur(var(--lg-diffuse));
+  --lg-rim: none;
+  --lg-base: linear-gradient(140deg,#ffffff38 0%,#ffffff08 34%,#ffffff00 67%,#d9ecff23);
+  --lg-flare: radial-gradient(ellipse 135px 85px at var(--lg-x,50%) var(--lg-y,0%),rgb(255 255 255 / var(--lg-glow,0)) 0%,transparent 100%);
+  --lg-paint: var(--lg-flare), var(--lg-rim), var(--lg-base);
+  --lg-glow: 0;
+  --lg-x: 50%;
+  --lg-y: 0%;
+  --lg-depth: var(--lg-elevation), var(--lg-light);
+}
+[data-lg="panel"] { --lg-strength: var(--lg-pane); --lg-filter: blur(calc(1.6 * var(--lg-diffuse))) }
+[data-lg="tint"] { --lg-base: var(--lg-tint); --lg-strength: .13; color: white }
+[data-lg="field"] { --lg-strength: var(--lg-pane); --lg-depth: inset 0 2px 4px #1f3b6619,0 1px 1px #fff9 }
+[data-lg="inset"] { --lg-depth: inset 0 1px 1px #fffd, inset 0 -1px 2px #27447038, 0 1px 3px #12274a16 }
+[data-lg]:not([data-lg-back]), [data-lg-back="before"]::before {
+  background-color: rgb(var(--lg-white) / var(--lg-strength));
+  background-image: var(--lg-paint);
+  background-size: 100% 100%;
+  border: 1px solid var(--lg-edge);
+  box-shadow: var(--lg-depth);
+}
+[data-lg-back="before"]::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+}
+[data-lg]:not([data-lg-back],[data-lg="field"],[data-lg="inset"]), [data-lg-back="before"]::before {
+  -webkit-backdrop-filter: var(--lg-filter) saturate(1.35);
+  backdrop-filter: var(--lg-filter) saturate(1.35);
+}
+[data-lg-lit] { --lg-glow: .16 }
+[data-lg-held][data-lg] { --lg-glow: .28 }
+[data-lg="tint"][data-lg-lit] { --lg-glow: .1 }
+[data-lg-level="0"] [data-lg] {
+  --lg-filter: brightness(1); --lg-white: 247 249 253;
+  --lg-glow: 0; --lg-depth: 0 2px 5px #22416812; --lg-paint: none;
+}
+[data-lg-level="0"] [data-lg="tint"] { --lg-strength: 1; --lg-white: 10 94 213 }
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors: active) {
+  [data-lg-level] [data-lg] { --lg-filter: brightness(1); --lg-strength: 1; --lg-paint: none; --lg-depth: none }
+  [data-lg-level] [data-lg="tint"] { --lg-white: 8 81 192 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-lg-level] :where(button,summary,[data-lg-press],a[href]) {
+    transition: scale .48s var(--lg-spring), background-color .22s, box-shadow .24s, color .18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-lg-level] :where(button,summary,[data-lg-press],a[href])[data-lg-held] {
+    scale: .96; transition-duration: .105s; transition-timing-function: ease-out;
+  }
+  [data-lg-level] [data-lg="panel"][data-lg-held] { scale: .985 }
+  [data-lg-enter] { animation: lg-enter .49s var(--lg-spring) }
+  [data-lg-segments] { position: relative; isolation: isolate }
+  [data-lg-segments] button { position: relative }
+  [data-lg-segments] button:is([aria-pressed=true],[aria-selected=true])::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    border-radius: inherit; pointer-events: none;
+    background: var(--lg-selection, #ffffffb8);
+    box-shadow: var(--lg-light), 0 3px 9px #21386626;
+  }
+  [data-lg-segments] button[data-lg-slide]:is([aria-pressed=true],[aria-selected=true])::before {
+    animation: lg-slide .46s var(--lg-spring)
+  }
+}
+@keyframes lg-enter { from { translate: 0 10px; scale: .986 } to { translate: 0 0; scale: 1 } }
+@keyframes lg-slide {
+  from { transform: translateX(var(--lg-from,0)) scaleX(var(--lg-stretch,1)) }
+  to { transform: translateX(0) scaleX(1) }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-lg-level="3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass · Material study</title>
+<link rel="stylesheet" href="/glass.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.5 system-ui,sans-serif;min-height:100dvh;color:#0e2042;display:grid;place-items:center;background:#bed4f5}
+body::before{content:"";z-index:-1;position:fixed;inset:0;background:url(/scene.svg) center/cover}
+main{width:min(570px,92vw);padding:40px 0;display:grid;gap:20px}
+h1{letter-spacing:-.062em;font-size:clamp(2.45rem,8vw,4.5rem);line-height:1;margin:0}
+p{margin:0}
+section{border-radius:34px;padding:clamp(19px,4vw,34px);display:grid;gap:18px}
+button{font:inherit;font-weight:570;letter-spacing:-.02em;min-height:46px;cursor:pointer;color:inherit;border-radius:40px;padding:0 14px;background:none;border:0}
+:focus-visible{outline:3px solid #00257e;outline-offset:3px}
+strong{font-weight:650;letter-spacing:-.02em}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+output{font-variant-numeric:tabular-nums;font-weight:600}
+nav{position:relative;padding:8px;border-radius:50px}
+nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+nav button{padding:0;font-size:clamp(.75rem,2.8vw,.96rem);min-width:0}
+nav button[aria-pressed=true]{color:#003f9e}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+input[type=checkbox]{accent-color:#086fea;width:20px;height:20px;margin:0}
+label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:550}
+#pulse{--lg-tint:linear-gradient(145deg,#1468ceef,#0045bdfc)}
+#hint{min-height:3em}
+#system{display:none}
+@media(prefers-reduced-motion:reduce){nav button[aria-pressed=true]{background:white}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){#system{display:block}}
+@media(max-width:355px){nav{padding:5px}nav button{font-size:.72rem}}
+</style>
+</head>
+<body>
+<main>
+ <section data-lg="panel" data-lg-enter>
+  <header><strong>Material study</strong><output id="value" aria-live="polite">03 / 04</output></header>
+  <h1>Liquid Glass</h1>
+  <p id="hint">Choose a level below. Watch the lines bend around the rim as the centre stays soft.</p>
+  <div class="row"><label><input type="checkbox" id="hide"> Hide selector</label><button id="pulse" data-lg="tint">Test spring</button></div>
+  <p id="system">System accessibility settings keep the surfaces solid.</p>
+ </section>
+ <nav data-lg="bar" data-lg-back="before" aria-label="Glass intensity">
+  <div data-lg-segments>
+   <button aria-pressed="false">Solid</button>
+   <button aria-pressed="false">Frost</button>
+   <button aria-pressed="false">Soft</button>
+   <button aria-pressed="true">Regular</button>
+   <button aria-pressed="false">Prism</button>
+  </div>
+ </nav>
+</main>
+<script type="module">
+ import {mountGlass,profiles} from '/glass.js'
+ const glass=mountGlass(document.documentElement,{wallpaper:'/scene.svg'})
+ const levels=[...document.querySelectorAll('nav button')]
+ const value=document.querySelector('#value')
+ const hide=document.querySelector('#hide')
+ const hint=document.querySelector('#hint')
+ const messages=[
+  'Opaque surfaces keep the content isolated. The edges remain still.',
+  'The picture diffuses through the material. The lines do not bend.',
+  'A shallow lens catches the perimeter while the centre stays quiet.',
+  'Choose a level below. Watch the lines bend around the rim as the centre stays soft.',
+  'The strongest lens reveals the image beneath the glass. Check label contrast.'
+ ]
+ levels.forEach((button,i)=>button.addEventListener('click',()=>{
+   glass.setLevel(i)
+   value.textContent='0'+i+' / 04 · '+profiles[i].name
+   hint.textContent=messages[i]
+   levels.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ }))
+ hide.addEventListener('change',()=>document.querySelector('nav div').toggleAttribute('data-lg-segments',!hide.checked))
+ let count=0
+ document.querySelector('#pulse').addEventListener('click',e=>{e.currentTarget.textContent='Press again · '+(++count)})
+</script>
+</body>
+</html>

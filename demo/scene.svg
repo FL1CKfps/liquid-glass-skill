@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+  <defs>
+    <linearGradient id="wash" x2="0.8" y2="1">
+      <stop stop-color="#98c8ff"/><stop offset=".48" stop-color="#e5e8ff"/><stop offset=".81" stop-color="#ffd3be"/><stop offset="1" stop-color="#ff895f"/>
+    </linearGradient>
+    <linearGradient id="tide" x1=".27" y1=".42" x2=".85" y2=".94">
+      <stop stop-color="#b7eaff"/><stop offset=".35" stop-color="#3391ff"/><stop offset=".72" stop-color="#3255c4"/><stop offset="1" stop-color="#1f296d"/>
+    </linearGradient>
+    <linearGradient id="coral" x2="1" y2=".4">
+      <stop stop-color="#ff6a3a"/><stop offset=".63" stop-color="#ffa97d"/><stop offset="1" stop-color="#ffcfbd"/>
+    </linearGradient>
+    <pattern id="lines" patternUnits="userSpaceOnUse" width="21" height="25" patternTransform="rotate(34)">
+      <path d="M1 0v25" stroke="#fff" stroke-opacity=".5" stroke-width="1.7"/>
+    </pattern>
+  </defs>
+  <path fill="url(#wash)" d="M0 0h1600v1100H0z"/>
+  <circle cx="1200" cy="360" r="285" fill="url(#coral)"/>
+  <path fill="url(#tide)" d="M0 196C520 86 521 825 1099 628S1325 228 1600 176V1100H0Z"/>
+  <path fill="url(#lines)" d="M0 390C406 -40 777 936 1146 607S1362 240 1600 290V1100H0Z"/>
+  <path fill="url(#coral)" d="M0 831C421 488 588 1222 1267 816Q1464 712 1600 735V1100H0Z"/>
+  <path fill="none" stroke="#fff9" stroke-width="2" d="M0 823C421 480 588 1214 1267 808Q1464 704 1600 727"/>
+</svg>

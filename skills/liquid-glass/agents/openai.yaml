@@ -1,0 +1,4 @@
+interface:
+  display_name: "Liquid Glass"
+  short_description: "Build refractive controls and accessible spring motion"
+  default_prompt: "Use $liquid-glass to add responsive glass navigation, clear controls and spring interactions while preserving accessibility."

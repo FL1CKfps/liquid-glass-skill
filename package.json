@@ -1,0 +1,21 @@
+{
+  "name": "liquid-glass-skill",
+  "description": "An Agent Skill and dependency-free web implementation for refractive surfaces and spring interactions.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node scripts/demo.js",
+    "install-skill": "node scripts/install.js",
+    "bundle": "node scripts/bundle.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FL1CKfps/liquid-glass-skill.git"
+  }
+}
